@@ -107,21 +107,13 @@ this user's home will be used, and if run at the loginwindow, the root user's ho
                 <string>%RECIPE_CACHE_DIR%/distpkg</string>
             </dict>
         </dict>
-<!-- Normally below we would extract the payload and generate an installs item for the application.
-
-        ditto bails on some files within the payload: assets within a Welcome app SASS config dir:
-        Error in com.github.timsutton.munki.davinciresolve14: Processor: PkgPayloadUnpacker: Error: extraction of /Users/tsutton/Library/AutoPkg/Cache/com.github.timsutton.munki.davinciresolve14/distpkg/Manifest.pkg/Payload with ditto failed: ditto: /Users/tsutton/Library/AutoPkg/Cache/com.github.timsutton.munki.davinciresolve14/pkg_payload//Library/Application Support/Blackmagic Design/DaVinci Resolve/DaVinci Resolve Welcome.app/Contents/Resources/html/sass/config/_animations.scss: Permission denied
-
-    So instead, we inject our own installs key and substitute in the version and cross our
-    fingers that they match the actual version defined in the app's Info.plist within the package payload.
- -->
-<!--         <dict>
+        <dict>
             <key>Processor</key>
             <string>PkgPayloadUnpacker</string>
             <key>Arguments</key>
             <dict>
                 <key>pkg_payload_path</key>
-                <string>%RECIPE_CACHE_DIR%/distpkg/Manifest.pkg/Payload</string>
+                <string>%RECIPE_CACHE_DIR%/distpkg/ManifestLite.pkg/Payload</string>
                 <key>destination_path</key>
                 <string>%RECIPE_CACHE_DIR%/pkg_payload</string>
             </dict>
@@ -138,6 +130,8 @@ this user's home will be used, and if run at the loginwindow, the root user's ho
         <dict>
             <key>Arguments</key>
             <dict>
+                <key>derive_minimum_os_version</key>
+                <true/>
                 <key>faux_root</key>
                 <string>%RECIPE_CACHE_DIR%/pkg_payload</string>
                 <key>installs_item_paths</key>
@@ -149,35 +143,6 @@ this user's home will be used, and if run at the loginwindow, the root user's ho
             <string>MunkiInstallsItemsCreator</string>
         </dict>
         <dict>
-            <key>Processor</key>
-            <string>MunkiPkginfoMerger</string>
-        </dict> -->
-        <dict>
-            <key>Arguments</key>
-            <dict>
-                <key>additional_pkginfo</key>
-                <dict>
-                    <key>installs</key>
-                    <array>
-                        <dict>
-                            <key>CFBundleIdentifier</key>
-                            <string>com.blackmagic-design.DaVinciResolve</string>
-                            <key>CFBundleName</key>
-                            <string>DaVinci Resolve</string>
-                            <key>CFBundleShortVersionString</key>
-                            <string>%version%</string>
-                            <key>path</key>
-                            <string>/Applications/DaVinci Resolve/DaVinci Resolve.app</string>
-                            <key>type</key>
-                            <string>application</string>
-                            <key>version_comparison_key</key>
-                            <string>CFBundleShortVersionString</string>
-                        </dict>
-                    </array>
-                    <key>version</key>
-                    <string>%version%</string>
-                </dict>
-            </dict>
             <key>Processor</key>
             <string>MunkiPkginfoMerger</string>
         </dict>
